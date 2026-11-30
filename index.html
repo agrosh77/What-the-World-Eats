@@ -280,6 +280,8 @@
     border-color: #254E46;
 }
 
+.map3-food-btn:disabled { opacity: .55; cursor: not-allowed; background: #FAF8F2; }
+
 .map3-food-btn:focus-visible {
     outline: 3px solid #24476A;
     outline-offset: 3px;
@@ -489,7 +491,7 @@
 
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav mx-auto">
-                    <li class="nav-item"><a class="nav-link" href="#map1">Explore Foods</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#map1">Flavors Around the World</a></li>
                     <li class="nav-item"><a class="nav-link" href="#map2">Food Patterns</a></li>
                     <li class="nav-item"><a class="nav-link" href="#map3">Food History</a></li>
                     <li class="nav-item"><a class="nav-link" href="#sources">Sources</a></li>
@@ -530,7 +532,7 @@
 
     
 <!-- ==========================================
-     MAP 1: THE GLOBAL FOOD EXPLORER (MARCUS)
+     MAP 1: FLAVORS AROUND THE WORLD (MARCUS)
      ==========================================
 
      MARCUS: Start Here!
@@ -569,7 +571,7 @@
     <div class="container">
 
         <!-- MAP 1 HEADING -->
-        <h2>The Global Food Explorer</h2>
+        <h2>Flavors Around the World</h2>
 
         <div class="row g-4">
 
@@ -942,7 +944,32 @@
         </button>
     </div>
 
+    <div class="col-6">
+        <button type="button" class="map3-food-btn" data-food="chili" aria-pressed="false" disabled>🌶️ Chili Pepper</button>
+    </div>
+    <div class="col-6">
+        <button type="button" class="map3-food-btn" data-food="banana" aria-pressed="false" disabled>🍌 Banana</button>
+    </div>
+    <div class="col-6">
+        <button type="button" class="map3-food-btn" data-food="pineapple" aria-pressed="false" disabled>🍍 Pineapple</button>
+    </div>
+    <div class="col-6">
+        <button type="button" class="map3-food-btn" data-food="watermelon" aria-pressed="false" disabled>🍉 Watermelon</button>
+    </div>
+    <div class="col-6">
+        <button type="button" class="map3-food-btn" data-food="rice" aria-pressed="false" disabled>🍚 Rice</button>
+    </div>
+    <div class="col-6">
+        <button type="button" class="map3-food-btn" data-food="wheat" aria-pressed="false" disabled>🌾 Wheat</button>
+    </div>
+    <div class="col-6">
+        <button type="button" class="map3-food-btn" data-food="tea" aria-pressed="false" disabled>🍵 Tea</button>
+    </div>
+    <div class="col-6">
+        <button type="button" class="map3-food-btn" data-food="peanut" aria-pressed="false" disabled>🥜 Peanut</button>
+    </div>
 </div>
+<p id="map3-research-note" class="small mt-2">New foods coming soon — research in progress.</p>
 
 
 						
@@ -962,6 +989,11 @@
                      background:#AA7AB1; border:1px solid #555;"></span>
         <span>Introduced range</span>
     </div>
+    <h4 class="fs-6 fw-bold mt-3">Historical Journey</h4>
+    <div class="d-flex align-items-center gap-2 mb-2"><span class="map3-history-dot map3-origin-dot" aria-hidden="true"></span><span>Origin</span></div>
+    <div class="d-flex align-items-center gap-2 mb-2"><span class="map3-history-dot" aria-hidden="true"></span><span>Historical milestone</span></div>
+    <p class="small fst-italic">Lines show connections to the origin, not exact travel routes.</p>
+
 
    
 </div>
@@ -995,7 +1027,7 @@
             </p>
 
             <section id="map1-sources" class="mb-4">
-                <h3>The Global Food Explorer</h3>
+                <h3>Flavors Around the World</h3>
                 <p><strong>World Population Review:</strong> Countries’ National Dishes. Country-level dish information. <a href="https://worldpopulationreview.com/country-rankings/countries-national-dishes" target="_blank" rel="noopener noreferrer">Visit Source</a></p>
                 <p><strong>Food and Agriculture Organization of the United Nations (FAO):</strong> FAOSTAT: Trade — Crops and Livestock Products (TCL). Agricultural imports and exports, 2024. <a href="https://www.fao.org/faostat/en/#data/TCL" target="_blank" rel="noopener noreferrer">Visit Source</a></p>
                 <p>Individual recipe sources are linked directly in country popups where available.</p>
@@ -1048,7 +1080,7 @@
 <!-- LEAFLET: INTERACTIVE MAP LIBRARY -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-	<!-- MAP 1: THE GLOBAL FOOD EXPLORER (MARCUS) -->
+	<!-- MAP 1: FLAVORS AROUND THE WORLD (MARCUS) -->
 <script src="JS/map1.js?v=5"></script>
 
 
@@ -1057,7 +1089,7 @@
 
 	
 	<!-- MAP 3: HISTORICAL FOOD DISTRIBUTION -->
-<script src="JS/map3.js"></script>
+<script src="JS/map3.js?v=2"></script>
 	
 	
 	
