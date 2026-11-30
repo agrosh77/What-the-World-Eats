@@ -84,7 +84,7 @@
             margin-bottom: 25px;
         }
 
-        /* MAP PLACEHOLDER FRAMES: REPLACE WITH OUR AMAZING LEAFLET MAPS LATER */
+        /* INTERACTIVE MAP FRAMES */
         .map-placeholder {
             height: 420px;
             border: 5px solid #762E43;
@@ -583,7 +583,7 @@
 
                 <!--
                     MARCUS:
-                    This is where your Leaflet map appears.
+                    Leaflet map container.
 
                     JavaScript looks for the ID "map1-map"
                     and creates the interactive map here.
@@ -1158,15 +1158,24 @@
 </div>
 </section>
 
-            <!-- ACKNOWLEDGEMENTS -->
-            <section class="mb-4">
+            <section id="technical-credits" class="mb-4">
+                <h3>Technical Credits</h3>
+                <p><strong>Leaflet 1.9.4:</strong> Interactive maps, markers, popups, and map layers. <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Visit Source</a></p>
+                <p><strong>Esri World Topographic Map:</strong> Basemap tiles used throughout the website. <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Visit Source</a></p>
+                <p><strong>Country boundaries:</strong> Shared world-countries GeoJSON file used to display country boundaries and connect geographic features to country-level data.</p>
+                <p><strong>Bootstrap 5.3.8:</strong> Responsive website layout and navigation. <a href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">Visit Source</a></p>
+                <p><strong>Papa Parse 5.5.3:</strong> Reading CSV data for the interactive maps. <a href="https://www.papaparse.com/" target="_blank" rel="noopener noreferrer">Visit Source</a></p>
+                <p><strong>FlagCDN:</strong> Country flag images in Map 1. <a href="https://flagcdn.com/" target="_blank" rel="noopener noreferrer">Visit Source</a></p>
+                <p><strong>Google Fonts:</strong> Lilita One heading typeface. <a href="https://fonts.google.com/specimen/Lilita+One" target="_blank" rel="noopener noreferrer">Visit Source</a></p>
+                <p><strong>GitHub Pages:</strong> Website hosting and project file management. <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">Visit Source</a></p>
+            </section>
+            <section id="acknowledgements" class="mb-4">
                 <h3>Acknowledgements</h3>
-
-                <p>
-                    Project acknowledgements, technical
-                    credits, and contributions will be
-                    added as development continues.
-                </p>
+                <p>This website was created by Ashley Grosh and Marcus Reidy as a collaborative final project for Interactive Cartography (GES 387) at Northeastern Illinois University. We would like to thank our instructor for guidance and feedback throughout the development of this project.</p>
+            </section>
+            <section id="ai-usage" class="mb-4">
+                <h3>AI Usage Statement</h3>
+                <p>We used ChatGPT as a supplemental tool throughout the development of this project. It helped with brainstorming, finding potential research sources, organizing and formatting data, converting botanical regions into country codes, writing and revising educational text, and developing and troubleshooting HTML, CSS, and JavaScript. The research sources and datasets used in the maps are listed above. The project team made decisions about the content, design, and functionality of the website and tested the interactive maps throughout development.</p>
             </section>
 
         </div>
