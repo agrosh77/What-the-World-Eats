@@ -30,10 +30,18 @@ const map3FoodNames = {
     cacao: 'Cacao',
     coffee: 'Coffee',
     apple: 'Apple',
-    corn: 'Corn'
+    corn: 'Corn',
+    chili: 'Chili Pepper',
+    banana: 'Banana',
+    pineapple: 'Pineapple',
+    watermelon: 'Watermelon',
+    rice: 'Rice',
+    wheat: 'Wheat',
+    tea: 'Tea',
+    peanut: 'Peanut'
 };
 
-const map3FoodEmoji = { potato:'🥔', tomato:'🍅', cacao:'🍫', coffee:'☕', apple:'🍎', corn:'🌽' };
+const map3FoodEmoji = { potato:'🥔', tomato:'🍅', cacao:'🍫', coffee:'☕', apple:'🍎', corn:'🌽', chili:'🌶️', banana:'🍌', pineapple:'🍍', watermelon:'🍉', rice:'🍚', wheat:'🌾', tea:'🍵', peanut:'🥜' };
 
 let map3DistributionRows = [];
 let map3HistoricalStops = [];
@@ -49,7 +57,7 @@ function map3EscapeHTML(value) {
         .replace(/'/g, '&#39;');
 }
 
-// Animated historical journeys: two routes branch from the first stop.
+// Animated historical journeys: routes branch from the first stop.
 // The routes are generalized illustrations, not documented direct voyages.
 let map3AnimationFrame = null;
 let map3ActiveFood = 'potato';
@@ -74,6 +82,7 @@ map3AnimationStyles.textContent = `
         background:#B58438; border:3px solid #24476A;
         box-shadow:0 2px 5px rgba(0,0,0,.3);
     }
+    .map3-history-dot.map3-origin-dot { background:#762E43; border-color:#FAF8F2; }
     .map3-ship-icon { background:transparent; border:0; }
     .map3-ship-icon span {
         display:block; font-size:24px; line-height:28px;
@@ -96,7 +105,7 @@ document.head.appendChild(map3AnimationStyles);
 function addMap3HistoricalMarker(position, stop, popupText) {
     const dotIcon = L.divIcon({
         className: 'map3-history-marker',
-        html: '<span class="map3-history-dot"></span>',
+        html: stop.order === 1 ? '<span class="map3-history-dot map3-origin-dot"></span>' : '<span class="map3-history-dot"></span>',
         iconSize: [15, 15],
         iconAnchor: [7, 7],
         popupAnchor: [0, -10]
@@ -104,8 +113,8 @@ function addMap3HistoricalMarker(position, stop, popupText) {
 
     L.marker(position, {
         icon: dotIcon,
-        title: stop.name || 'Historical location',
-        alt: stop.name || 'Historical location',
+        title: (stop.order === 1 ? 'Origin: ' : '') + (stop.name || 'Historical location'),
+        alt: (stop.order === 1 ? 'Origin: ' : '') + (stop.name || 'Historical location'),
         keyboard: true
     })
     .bindPopup(popupText, { maxWidth: 280, autoPan: true, autoPanPadding: [20, 20] })
@@ -135,7 +144,7 @@ function map3PositionAlong(start, end, progress) {
     ), 3);
 }
 
-// Draw the two routes and animate ships along them.
+// Draw the routes and animate ships along them.
 function map3DrawJourney(animate = true) {
     map3CancelAnimation();
     map3HistoricalRoutes.clearLayers();
@@ -469,10 +478,19 @@ Promise.all([
     document.querySelectorAll(
         '.map3-food-btn'
     ).forEach(button => {
+        const foodId = button.dataset.food;
+        if (button.disabled) {
+            const hasDistribution = map3DistributionRows.some(row => row.food_id === foodId && row.iso_a3 && ['Native', 'Introduced'].includes(row.distribution_status));
+            const hasHistory = map3HistoricalStops.some(row => String(row['Food ID'] || '').trim().toLowerCase() === foodId && Number(row['Stop Order']) === 1 && row['Location Name'] && row['Latitude'] && row['Longitude']);
+            button.disabled = !(hasDistribution && hasHistory);
+        }
         button.addEventListener('click', () => {
-            showMap3Food(button.dataset.food);
+            if (!button.disabled) showMap3Food(foodId);
         });
     });
+
+    const researchNote = document.getElementById('map3-research-note');
+    if (researchNote) researchNote.hidden = !document.querySelector('.map3-food-btn:disabled');
 
     console.log(
         `🌎 Map 3 is being awesome! ${map3HistoricalStops.length} historical stops loaded!`
