@@ -426,7 +426,7 @@ function showMap3Food(foodId) {
 
 // Load the CSVs and GeoJSON before displaying the map.
 Promise.all([
-    fetch('Data/map3_distribution_country_codes.csv')
+    fetch('Data/map3_distribution_country_codes.csv?v=3', { cache: 'no-store' })
         .then(response => {
             if (!response.ok) {
                 throw new Error(
@@ -448,7 +448,7 @@ Promise.all([
             return response.json();
         }),
 
-    fetch('Data/map3_historical_stops.csv')
+    fetch('Data/map3_historical_stops.csv?v=3', { cache: 'no-store' })
         .then(response => {
             if (!response.ok) {
                 throw new Error(
@@ -489,8 +489,6 @@ Promise.all([
         });
     });
 
-    const researchNote = document.getElementById('map3-research-note');
-    if (researchNote) researchNote.hidden = !document.querySelector('.map3-food-btn:disabled');
 
     console.log(
         `🌎 Map 3 is being awesome! ${map3HistoricalStops.length} historical stops loaded!`
