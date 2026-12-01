@@ -492,12 +492,17 @@
             </div>
         </div>
     </nav>
-    <!-- Food Collage Banner -->
-    <div class="food-banner">
+    
+    <!-- Responsive Header Banner -->
+<div class="food-banner">
+    <picture>
+        <source media="(max-width: 767px)"
+                srcset="food header mobile.png">
         <img src="food header.png"
              alt="A colorful collage of foods from around the world"
              class="img-fluid w-100">
-    </div>
+    </picture>
+</div>
 
 <!-- Introduction -->
 <section class="container my-5 intro-copy">
@@ -1028,9 +1033,23 @@
     </div>
 </footer>
 
-<!-- Footer Banner: Food Collage -->
-<div class="food-banner"><img src="food footer.png" alt="A collage of food ingredients from around the world" onerror="this.parentElement.hidden = true"></div>
 
+	
+
+
+<!-- Responsive Footer Banner -->
+<div class="food-banner">
+    <picture>
+        <source media="(max-width: 767px)"
+                srcset="food footer mobile.png">
+        <img src="food footer.png"
+             alt="An illustrated collection of foods from around the world"
+             class="img-fluid w-100">
+    </picture>
+</div>
+
+
+	
 <!-- Project Credits -->
 <div class="project-credits">        <div class="text-center">
             <p class="fw-bold mb-1">What the World Eats?</p>
