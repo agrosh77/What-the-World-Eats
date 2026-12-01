@@ -5,9 +5,11 @@
    ========================================== */
 
 // Create the Leaflet map
+const map2Mobile = window.innerWidth < 768;
+
 const foodMap = L.map('map2-map', {
     worldCopyJump: true
-}).setView([15, 0], 2);
+}).setView([15, 0], map2Mobile ? 1 : 2);
 
 
 /* ==========================================
