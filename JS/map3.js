@@ -1,4 +1,6 @@
+// Map 3: Foods on the Move
 
+// Map Initialization
 const map3Mobile = window.innerWidth < 768;
 
 const map3 = L.map('map3-map', {
@@ -6,6 +8,7 @@ const map3 = L.map('map3-map', {
     scrollWheelZoom: false
 }).setView([15, 0], map3Mobile ? 1 : 2);
 
+// Esri Basemap
 L.tileLayer(
     'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
     {
@@ -16,6 +19,7 @@ L.tileLayer(
 
 setTimeout(() => map3.invalidateSize(), 200);
 
+// Layers and Data Settings
 let map3DistributionLayer = null;
 
 const map3HistoricalRoutes = L.layerGroup().addTo(map3);
@@ -43,13 +47,13 @@ const map3FoodNames = {
     peanut: 'Peanut'
 };
 
-const map3FoodEmoji = { potato:'🥔', tomato:'🍅', cacao:'🍫', coffee:'☕', apple:'🍎', corn:'🌽', chili:'🌶️', banana:'🍌', pineapple:'🍍', watermelon:'🍉', rice:'🍚', wheat:'🌾', tea:'🍵', peanut:'🥜' };
+const map3FoodEmoji = { potato: '🥔', tomato: '🍅', cacao: '🍫', coffee: '☕', apple: '🍎', corn: '🌽', chili: '🌶️', banana: '🍌', pineapple: '🍍', watermelon: '🍉', rice: '🍚', wheat: '🌾', tea: '🍵', peanut: '🥜' };
 
 let map3DistributionRows = [];
 let map3HistoricalStops = [];
 let map3WorldGeoJSON = null;
 
-// Safely display spreadsheet text inside popup HTML.
+// Popup Text Escaping
 function map3EscapeHTML(value) {
     return String(value ?? '')
         .replace(/&/g, '&amp;')
@@ -59,13 +63,12 @@ function map3EscapeHTML(value) {
         .replace(/'/g, '&#39;');
 }
 
-// Animated historical journeys: routes branch from the first stop.
-// The routes are generalized illustrations, not documented direct voyages.
+// Animation State
 let map3AnimationFrame = null;
 let map3ActiveFood = 'potato';
 let map3JourneyRoutes = [];
 
-// Add our styles without requiring changes to index.html.
+// Popup and Animation Styles
 const map3AnimationStyles = document.createElement('style');
 map3AnimationStyles.textContent = `
     #map3-map .leaflet-popup-content-wrapper { background:#FAF8F2; border:3px solid #762E43; border-radius:12px; }
@@ -103,7 +106,7 @@ map3AnimationStyles.textContent = `
 `;
 document.head.appendChild(map3AnimationStyles);
 
-// Add a small, unnumbered historical location marker.
+// Historical Markers
 function addMap3HistoricalMarker(position, stop, popupText) {
     const dotIcon = L.divIcon({
         className: 'map3-history-marker',
@@ -119,14 +122,16 @@ function addMap3HistoricalMarker(position, stop, popupText) {
         alt: (stop.order === 1 ? 'Origin: ' : '') + (stop.name || 'Historical location'),
         keyboard: true
     })
-    .bindPopup(popupText, { maxWidth: 280, autoPan: true, autoPanPadding: [20, 20] })
-    .addTo(map3HistoricalMarkers);
+        .bindPopup(popupText, { maxWidth: 280, autoPan: true, autoPanPadding: [20, 20] })
+        .addTo(map3HistoricalMarkers);
 }
 
+// Route Coordinates
 function map3StopPosition(stop) {
     return [stop.latitude, stop.longitude];
 }
 
+// Animation Control
 function map3CancelAnimation() {
     if (map3AnimationFrame !== null) {
         cancelAnimationFrame(map3AnimationFrame);
@@ -134,8 +139,6 @@ function map3CancelAnimation() {
     }
 }
 
-// Calculate the ship's position between the origin and destination.
-// Projected coordinates keep the ship on the visible Leaflet line.
 function map3PositionAlong(start, end, progress) {
     const a = map3.project(L.latLng(start), 3);
     const b = map3.project(L.latLng(end), 3);
@@ -146,7 +149,7 @@ function map3PositionAlong(start, end, progress) {
     ), 3);
 }
 
-// Draw the routes and animate ships along them.
+// Animated Routes (Generalized, Not Documented Voyages)
 function map3DrawJourney(animate = true) {
     map3CancelAnimation();
     map3HistoricalRoutes.clearLayers();
@@ -167,7 +170,6 @@ function map3DrawJourney(animate = true) {
             interactive: false
         }).addTo(map3HistoricalRoutes);
 
-        // Emoji ships require no extra images or Leaflet plugins.
         const ship = shouldAnimate ? L.marker(route.start, {
             interactive: false,
             keyboard: false,
@@ -190,10 +192,8 @@ function map3DrawJourney(animate = true) {
                 progress
             );
 
-            // Reveal the route progressively.
             route.line.setLatLngs([route.start, point]);
 
-            // Move the ship to the end of the growing route.
             if (route.ship) {
                 route.ship.setLatLng(point);
             }
@@ -223,8 +223,6 @@ function map3DrawJourney(animate = true) {
         } else {
             map3AnimationFrame = null;
 
-            // Leave the completed lines visible,
-            // but remove the ships at the destinations.
             visuals.forEach(route => {
                 if (route.ship) {
                     map3HistoricalRoutes.removeLayer(route.ship);
@@ -236,7 +234,7 @@ function map3DrawJourney(animate = true) {
     map3AnimationFrame = requestAnimationFrame(frame);
 }
 
-// Read and display historical locations for the selected food.
+// Historical Locations and Routes
 function showMap3HistoricalJourney(foodId) {
     map3CancelAnimation();
     map3HistoricalMarkers.clearLayers();
@@ -286,8 +284,6 @@ function showMap3HistoricalJourney(foodId) {
         );
     });
 
-    // Branch from the first stop to all later stops
-    // that belong to the same route group.
     map3JourneyRoutes = [];
 
     if (stops.length >= 2) {
@@ -309,7 +305,7 @@ function showMap3HistoricalJourney(foodId) {
     map3DrawJourney(true);
 }
 
-// Create a Replay Journey button automatically.
+// Replay Button
 function map3AddReplayButton() {
     const controls = document.getElementById(
         'map3-food-controls'
@@ -340,7 +336,7 @@ function map3AddReplayButton() {
     controls.insertAdjacentElement('afterend', replay);
 }
 
-// Display the botanical distribution and historical journey.
+// Botanical Distribution and Food Selection
 function showMap3Food(foodId) {
     map3ActiveFood = foodId;
 
@@ -426,8 +422,8 @@ function showMap3Food(foodId) {
     showMap3HistoricalJourney(foodId);
 }
 
-// Load the CSVs and GeoJSON before displaying the map.
-Promise.all([
+// Load CSV and Country Boundaries
+const map3Ready = Promise.all([
     fetch('Data/map3_distribution_country_codes.csv?v=3', { cache: 'no-store' })
         .then(response => {
             if (!response.ok) {
@@ -461,46 +457,52 @@ Promise.all([
             return response.text();
         })
 ])
-.then(([distributionCSV, worldGeoJSON, historicalCSV]) => {
-    map3DistributionRows = Papa.parse(distributionCSV, {
-        header: true,
-        skipEmptyLines: true
-    }).data;
+    .then(([distributionCSV, worldGeoJSON, historicalCSV]) => {
+        map3DistributionRows = Papa.parse(distributionCSV, {
+            header: true,
+            skipEmptyLines: true
+        }).data;
 
-    map3WorldGeoJSON = worldGeoJSON;
+        map3WorldGeoJSON = worldGeoJSON;
 
-    map3HistoricalStops = Papa.parse(historicalCSV, {
-        header: true,
-        skipEmptyLines: true
-    }).data;
+        map3HistoricalStops = Papa.parse(historicalCSV, {
+            header: true,
+            skipEmptyLines: true
+        }).data;
 
-    map3AddReplayButton();
-    showMap3Food('potato');
+        map3AddReplayButton();
+        showMap3Food('potato');
 
-    document.querySelectorAll(
-        '.map3-food-btn'
-    ).forEach(button => {
-        const foodId = button.dataset.food;
-        if (button.disabled) {
-            const hasDistribution = map3DistributionRows.some(row => row.food_id === foodId && row.iso_a3 && ['Native', 'Introduced'].includes(row.distribution_status));
-            const hasHistory = map3HistoricalStops.some(row => String(row['Food ID'] || '').trim().toLowerCase() === foodId && Number(row['Stop Order']) === 1 && row['Location Name'] && row['Latitude'] && row['Longitude']);
-            button.disabled = !(hasDistribution && hasHistory);
-        }
-        button.addEventListener('click', () => {
-            if (!button.disabled) showMap3Food(foodId);
+        document.querySelectorAll(
+            '.map3-food-btn'
+        ).forEach(button => {
+            const foodId = button.dataset.food;
+            if (button.disabled) {
+                const hasDistribution = map3DistributionRows.some(row => row.food_id === foodId && row.iso_a3 && ['Native', 'Introduced'].includes(row.distribution_status));
+                const hasHistory = map3HistoricalStops.some(row => String(row['Food ID'] || '').trim().toLowerCase() === foodId && Number(row['Stop Order']) === 1 && row['Location Name'] && row['Latitude'] && row['Longitude']);
+                button.disabled = !(hasDistribution && hasHistory);
+            }
+            button.addEventListener('click', () => {
+                if (!button.disabled) showMap3Food(foodId);
+            });
         });
+
+        return `🌎 Map 3 is being awesome! ${map3HistoricalStops.length} historical stops loaded!`;
+    })
+    .catch(error => {
+        console.error(
+            '❌ Map 3 encountered a problem:',
+            error
+        );
     });
 
+// Ordered Console Status Messages
+Promise.all([map1Ready, map2Ready, map3Ready]).then(messages => {
+    messages.forEach(message => {
+        if (message) console.log(message);
+    });
 
-    console.log(
-        `🌎 Map 3 is being awesome! ${map3HistoricalStops.length} historical stops loaded!`
-    );
-
-    console.log('📚 Learning activated!');
-})
-.catch(error => {
-    console.error(
-        '❌ Map 3 encountered a problem:',
-        error
-    );
+    if (messages.every(Boolean)) {
+        console.log('📚 Learning activated!');
+    }
 });
