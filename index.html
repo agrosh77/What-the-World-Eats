@@ -8,17 +8,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>What the World Eats?</title>
 
-    <!-- EXTERNAL STYLESHEETS: BOOTSTRAP AND HEADER FONT -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
-	
-	<!-- LEAFLET: INTERACTIVE MAP STYLES -->
+    <!-- Bootstrap: Provides Responsive Layout and Navigation Styles -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Lilita One Heading Typeface -->
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+
+<!-- Leaflet: Provides Styles for Interactive Maps -->
 <link rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-    <!-- WEBSITE STYLING -->
-    <style>
-        /* GENERAL COLORS AND TYPOGRAPHY */
+    <!-- Website Styling -->
+<style>
+        /* General Colors and Typography */
         body {
             background-color: #FAF8F2;
             color: #24476A;
@@ -29,7 +30,7 @@
             color: #254E46;
         }
 
-        /* HEADER STYLING */
+        /* Header Styling */
         .site-header {
             background-color: #254E46;
             color: #F2DEBB;
@@ -43,7 +44,7 @@
             font-weight: normal;
         }
 
-        /* FOOD COLLAGE BANNER */
+        /* Food Banner Styling */
         .food-banner {
             width: 100%;
             overflow: hidden;
@@ -55,7 +56,7 @@
             height: auto;
         }
 
-        /* NAVIGATION STYLING */
+        /* Navigation Styling */
         .navbar {
             background-color: #E9D9B8;
         }
@@ -66,13 +67,13 @@
             margin: 0 12px;
         }
 
-        /* INTRODUCTION STYLING */
+        /* Introduction Styling */
         .intro-section {
             background-color: #E9D9B8;
             padding: 45px 0;
         }
 
-        /* SHARED MAP SECTION STYLING */
+        /* Map Section Styling */
         .map-section {
             padding: 50px 0;
         }
@@ -84,7 +85,7 @@
             margin-bottom: 25px;
         }
 
-        /* INTERACTIVE MAP FRAMES */
+        /* Map Frame Styling */
         .map-placeholder {
             height: 420px;
             border: 5px solid #762E43;
@@ -100,12 +101,12 @@
             box-shadow: 0 5px 10px rgba(0, 0, 0, 0.12);
         }
 		
-		/* MAP 2: LEAFLET DISPLAY */
+		/* Map 2: Leaflet Display */
 #map2-map {
     display: block;
 }
 
-        /* MAP SIDEBARS: SELECTION OPTIONS LIKE RADIO BUTTONS, DROPDOWN, ETC */
+        /* Map Sidebar Styling */
         .map-sidebar {
             background-color: #F4EBD8;
             padding: 25px;
@@ -113,10 +114,7 @@
             height: 100%;
         }
 
-
-/* ==========================================
-   MAP 2: CHOROPLETH LEGEND STYLING
-   ========================================== */
+/* Map 2: Choropleth Legend Styling */
 
 .food-map-legend {
     background: #FAF7F0;
@@ -156,10 +154,7 @@
     flex-shrink: 0;
 }
 
-
-
-		
-        /* CUTE DECORATIVE  DIVIDERS */
+        /* Decorative Divider Styling */
         .section-divider {
             background-color: #E9D9B8;
             display: flex;
@@ -182,7 +177,7 @@
             flex-shrink: 0;
         }
 
-        /* FOOTER STYLING */
+        /* Footer Styling */
         footer {
             background-color: #254E46;
             color: white;
@@ -190,12 +185,7 @@
             text-align: center;
         }
 
-
-
-
-/* ==========================================
-   MAP 2: DYNAMIC SIDEBAR LEGEND
-   ========================================== */
+/* Map 2: Dynamic Sidebar Legend */
 
 #map2-legend {
     border-top: 1px solid #B58438;
@@ -249,12 +239,7 @@
     line-height: 1.7;
 }
 
-
-
-
-/* ==========================================
-   MAP 3: EMOJI FOOD SELECTION BUTTONS
-   ========================================== */
+/* Map 3: Food Selection Buttons */
 
 .map3-food-btn {
     width: 100%;
@@ -287,9 +272,7 @@
     outline-offset: 3px;
 }
 
-
-
-/* MAP 3: Historical marker popups */
+/* Map 3: Historical Popup Styling */
 
 #map3-map .leaflet-popup-content-wrapper {
     background-color: #FFF9EF;
@@ -323,10 +306,7 @@
     color: #666666;
 }
 
-		
-
-
-/* Map 3: Numbered historical markers */
+/* Map 3: Historical Marker Styling */
 
 .map3-history-marker {
     background: transparent;
@@ -349,10 +329,7 @@
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
-
-
-
-/* SOURCES & ACKNOWLEDGEMENTS */
+/* Sources and Acknowledgements Styling */
 
 #sources .sources-content {
     text-align: left;
@@ -399,11 +376,8 @@
 #sources .sources-content h3 {
     color: #E9D9B8;
 }
-		
 
-		
-    
-/* MAP 1: COUNTRY POPUPS AND SIDEBAR LEGEND */
+/* Map 1: Country Popups and Legend */
 #map1-map .leaflet-popup-content-wrapper {
     background: #FAF8F2; border: 3px solid #24476A; border-radius: 12px;
 }
@@ -435,8 +409,7 @@
 .map-source-link { color: #24476A; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
 .map-source-link:focus-visible, #map1-map a:focus-visible { outline: 2px solid #24476A; outline-offset: 3px; }
 
-    
-/* MAP 2: COUNTRY STATISTIC POPUPS */
+/* Map 2: Statistic Popups */
 #map2-map .leaflet-popup-content-wrapper {
     background: #FAF8F2; border: 3px solid #24476A; border-radius: 12px;
 }
@@ -456,29 +429,36 @@
 .map2-popup-unit { font-size: 12px; }
 .map2-popup-source { font-size: 11px; }
 
+        /* Navigation Button Styling */
+        .navbar .navbar-nav { gap: 8px; padding: 6px 0; }
+        .navbar .nav-link { background: #254E46; color: #FAF8F2; border: 2px solid #B58438; border-radius: 8px; padding: 9px 16px; margin: 0; text-align: center; transition: background-color .2s, color .2s; }
+        .navbar .nav-link:hover, .navbar .nav-link:focus-visible { background: #762E43; color: #FFFFFF; }
+        .navbar .nav-link:focus-visible { outline: 3px solid #24476A; outline-offset: 3px; }
+        /* Introduction and Food Story Styling */
+        .intro-copy h2 { font-family: 'Lilita One', sans-serif; font-weight: normal; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+        .intro-copy p { line-height: 1.75; font-weight: 700; }
+        /* Project Credits Styling */
+        .project-credits { background: #254E46; color: #FAF8F2; padding: 24px 16px; }
+        .project-credits p:last-child { margin-bottom: 0; }
+        .food-story { background: #F4EBD8; border: 1px solid #B58438; border-radius: 8px; padding: clamp(18px, 3vw, 32px); }
+        .food-story h3 { font-family: 'Lilita One', sans-serif; font-size: 1.8rem; border-bottom: 2px solid #B58438; padding-bottom: 12px; }
+        .food-story h4 { color: #762E43; font-family: 'Lilita One', sans-serif; font-size: 1.5rem; }
+        .food-story p { line-height: 1.75; }
+        .story-subtitle { color: #254E46; font-weight: bold; }
+        /* Mobile Header Styling */
+        @media (max-width: 767px) { .site-header { padding: 24px 12px; } .site-header h1 { margin: 0; } }
     </style>
 </head>
 
 <body>
-    <!-- HEADER: WEBSITE TITLE AND DESCRIPTION -->
-    <header class="site-header">
+    
+    <!-- Header: Website Title -->
+<header class="site-header">
         <h1>What the World Eats?</h1>
-        <p>
-            An interactive journey through food, geography, history, and culture.<br>
-            Discover what the world eats, explore global food patterns, and follow the fascinating journeys of your favorite foods!<br>
-            Created by Ashley Grosh and Marcus Reidy
-        </p>
     </header>
 
-    <!-- FOOD COLLAGE BANNER -->
-    <div class="food-banner">
-        <img src="food header.png"
-             alt="A colorful collage of foods from around the world"
-             class="img-fluid w-100">
-    </div>
-
-    <!-- NAVIGATION -->
-    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+    <!-- Navigation: Links to Maps and Sources -->
+<nav class="navbar navbar-expand-lg" aria-label="Main navigation">
         <div class="container">
             <button class="navbar-toggler" type="button"
                     data-bs-toggle="collapse"
@@ -499,98 +479,31 @@
             </div>
         </div>
     </nav>
+    <!-- Food Collage Banner -->
+    <div class="food-banner">
+        <img src="food header.png"
+             alt="A colorful collage of foods from around the world"
+             class="img-fluid w-100">
+    </div>
 
-   
-
-<!-- ==========================================
-     WELCOME SECTION
-     ========================================== -->
-<section class="container my-5">
-
-    <h2 class="text-center mb-4">
-        Discover the Geography of Food
-    </h2>
-
-    <p>
-        What's on your plate, and how did it get there?
-        Every food has a story shaped by geography, history,
-        agriculture, trade, and the people who grow, prepare,
-        and share it. From everyday staples to ingredients
-        that have traveled across oceans, food connects us
-        in ways we might not always recognize.
-    </p>
-
-    <p>
-        Explore our three interactive maps to discover what
-        the world eats, uncover patterns across countries
-        and cultures, and follow the fascinating journeys
-        of foods around the globe.
-    </p>
-
+<!-- Introduction -->
+<section class="container my-5 intro-copy">
+    <h2 class="text-center mb-4 fw-bold">Around the World, One Bite at a Time</h2>
+    <p>Have you ever wondered what kids in other countries eat for dinner? Where did the potato originally come from? How did chocolate become popular around the world? You might be surprised to learn just how far some of the ingredients in your kitchen have traveled!</p>
+    <p>Explore popular dishes from different countries, discover new recipes to try at home, and learn which foods countries buy (import) and sell (export). Compare how much rice, meat, fruit, and other foods are available in different parts of the world and see what patterns you can find. Then, take a trip through history and follow the journeys of 14 familiar foods as they spread around the globe.</p>
+    <p>Along the way, we hope you'll learn something surprising about your favorite foods or maybe even discover something new to try for dinner tonight!</p>
 </section>
 
-
-    
-<!-- ==========================================
-     MAP 1: FLAVORS AROUND THE WORLD (MARCUS)
-     ==========================================
-
-     MARCUS: Start Here!
-
-     This section contains the HTML structure for Map 1.
-
-     Map goals:
-     1. Display an interactive world map.
-     2. Highlight countries with food data.
-     3. Let visitors choose a country from a dropdown.
-     4. Display national dishes, staple foods, that kind of things 
-		in country popups.
-
-     NOTE:
-     - Country information comes from the spreadsheet.
-     - The spreadsheet is exported as a CSV file.
-     - JavaScript reads the CSV and creates the popups.
-     - You do NOT need to manually add every country here.
-
-     FILES YOU WILL WORK WITH:
-
-     index.html
-         Controls the layout and sidebar.
-
-     JS/map1.js
-         Controls the interactive map.
-
-     Data/map1_foods.csv
-         Contains your researched country information.
-		Edit in Sheets, the export here to Data file.
-
-     ========================================== -->
-
+<!-- Map 1: Country Map Showing Popular Dishes and Agricultural Trade -->
 <section id="map1" class="map-section">
 
     <div class="container">
 
-        <!-- MAP 1 HEADING -->
         <h2>Flavors Around the World</h2>
 
         <div class="row g-4">
 
-            <!-- ==================================
-                 LEFT COLUMN: INTERACTIVE MAP
-                 ================================== -->
-
             <div class="col-lg-8">
-
-                <!--
-                    MARCUS:
-                    Leaflet map container.
-
-                    JavaScript looks for the ID "map1-map"
-                    and creates the interactive map here.
-
-                    Do not change this ID unless you also
-                    change it in JS/map1.js.
-                -->
 
                 <div
                     id="map1-map"
@@ -601,34 +514,15 @@
                 </div>
 <div class="text-end mt-2"><a class="map-source-link" href="#map1-sources">View Sources ↓</a></div>
 
-                <!-- MAP 1 EDUCATIONAL DESCRIPTION -->
-
                 <div class="mt-4">
 
                     <p>
                         Geography, climate, and culture shape the foods people eat. Explore how countries share ingredients and culinary traditions through trade.
                     </p>
 
-                    <!--
-                        MARCUS:
-                        Edit the paragraph above however, it's just filler.
-
-                        Consider explaining:
-                        - How geography influences food traditions.
-                        - Why different regions have different staples.
-                        - How migration and trade influence cuisine.
-
-                    
-                    -->
-
                 </div>
 
             </div>
-
-
-            <!-- ==================================
-                 RIGHT COLUMN: COUNTRY SELECTION
-                 ================================== -->
 
             <div class="col-lg-4">
 
@@ -640,8 +534,6 @@
                         Discover popular dishes from around the world and the foods each country buys and sells. Try making a dish at home using its recipe link!
                     </p>
 
-                    <!-- COUNTRY DROPDOWN -->
-
                     <div class="mt-3">
 
                         <label
@@ -650,23 +542,8 @@
                             Select a Country
                         </label>
 
-                        <!--
-                            MARCUS:
-                            The JavaScript will automatically
-                            fill this dropdown using the
-                            countries in your CSV spreadsheet.
-
-                            You do NOT need to type each
-                            country into the HTML.
-
-                            For example, if your CSV contains
-                            Mexico, Japan, and Ghana, those
-                            countries will appear here.
-
-                            Keep the ID exactly as written.
-                        -->
-
-                        <select
+                        <!-- Map 1: Country Dropdown -->
+<select
                             id="map1-country-select"
                             class="form-select"
                             aria-label="Choose a country to explore">
@@ -678,7 +555,6 @@
                         </select>
 
                     </div>
-
 
                     <p class="mt-3 small fst-italic">Or click a country directly on the map.</p>
 
@@ -694,10 +570,6 @@
 
 </section>
 
-<!-- END OF MAP 1 -->
-
-
-    <!-- DECORATIVE DIVIDER BETWEEN MAPS 1 AND 2 -->
     <div class="section-divider" aria-hidden="true">
         <span class="divider-line"></span>
         <svg class="divider-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
@@ -709,19 +581,10 @@
         <span class="divider-line"></span>
     </div>
 
-
-
-
-<!-- PAPA PARSE: CSV DATA READER -->
+<!-- Papa Parse: Converts CSV Data into JavaScript Objects -->
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.5.3/papaparse.min.js"></script>
 
-
-
-
-
-
-	
-<!-- MAP 2: GLOBAL FOOD PATTERNS (ASHLEY) -->
+<!-- Map 2: Choropleth Map Showing Global Food Supply and Production Statistics -->
 <section id="map2" class="map-section">
     <div class="container">
 
@@ -729,7 +592,6 @@
 
         <div class="row g-4">
 
-            <!-- MAP 2: LEAFLET MAP AND DESCRIPTION -->
             <div class="col-lg-8">
 
                 <div id="map2-map"
@@ -740,9 +602,7 @@
 <div class="text-end mt-2"><a class="map-source-link" href="#map2-sources">View Sources ↓</a></div>
 
                 <div class="mt-4">
-                    
 
-					<!-- MAP 2: DYNAMIC EDUCATIONAL DESCRIPTION -->
 <p id="map2-description" class="mt-3">
     Explore global food patterns using 2023 data.
 </p>
@@ -750,7 +610,6 @@
 
             </div>
 
-            <!-- MAP 2: STATISTICS SIDEBAR -->
             <div class="col-lg-4">
                 <div class="map-sidebar">
 
@@ -760,8 +619,7 @@
                         What foods are most available around the world? Choose a food below and compare countries to discover global patterns in food supply and production.
                     </p>
 
-                   
-<!-- MAP 2: FOOD STATISTICS RADIO BUTTONS -->
+<!-- Map 2: Food Statistic Selection -->
 <fieldset id="map2-controls" class="mt-3">
 
     <legend class="fs-6 fw-bold">
@@ -835,14 +693,9 @@
 
 </fieldset>
 
-			<!-- MAP 2:  LEGEND -->
+<!-- Map 2: Dynamic Legend -->
 <div id="map2-legend" class="mt-4" aria-label="Map color legend"></div>
-					
 
-
-
-
-					
                 </div>
             </div>
 
@@ -850,11 +703,6 @@
     </div>
 </section>
 
-
-
-	
-
-    <!-- DECORATIVE DIVIDER BETWEEN MAPS 2 AND 3 -->
     <div class="section-divider" aria-hidden="true">
         <span class="divider-line"></span>
         <svg class="divider-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
@@ -866,18 +714,12 @@
         <span class="divider-line"></span>
     </div>
 
-
-	
-
-    <!-- MAP 3: FOODS ON THE MOVE (ASHLEY) -->
-    <section id="map3" class="map-section">
+    <!-- Map 3: Botanical Distribution and Animated Historical Journeys -->
+<section id="map3" class="map-section">
         <div class="container">
             <h2>Foods on the Move</h2>
             <div class="row g-4">
 
-
-				
-            <!-- MAP 3: INTERACTIVE LEAFLET MAP -->
 <div class="col-lg-8">
     <div id="map3-map"
          class="map-placeholder"
@@ -888,18 +730,12 @@
 <div class="text-end mt-2"><a class="map-source-link" href="#map3-sources">View Sources ↓</a></div>
 </div>
 
-
-
-				
-                <!-- MAP 3 SIDEBAR: ILLUSTRATED FOOD BUTTONS -->
                 <div class="col-lg-4">
                     <div class="map-sidebar">
                         <h3>Follow the Ingredients</h3>
                         <p>Discover how familiar foods traveled across continents through migration, trade, and cultural exchange.</p>
 
-
-
-<!-- MAP 3: FOOD SELECTION BUTTONS -->
+<!-- Map 3: Food Selection Buttons -->
 <div id="map3-food-controls" class="row g-2 mt-3">
 
     <div class="col-6">
@@ -970,10 +806,6 @@
     </div>
 </div>
 
-
-
-						
-                        <!-- MAP 3: BOTANICAL DISTRIBUTION LEGEND -->
 <div class="mt-4" aria-label="Map 3 distribution legend">
     <h4 id="map3-legend-title" class="fs-6 fw-bold">
     Potato Distribution   </h4>
@@ -994,28 +826,26 @@
     <div class="d-flex align-items-center gap-2 mb-2"><span class="map3-history-dot" aria-hidden="true"></span><span>Historical milestone</span></div>
     <p class="small fst-italic">Lines show connections to the origin, not exact travel routes.</p>
 
-
-   
 </div>
                     </div>
                 </div>
             </div>
+            <!-- Map 3: Dynamic Food Story -->
+    <section class="food-story mt-4" aria-labelledby="food-story-heading">
+        <h3 id="food-story-heading">The Story Behind the Food</h3>
+        <div id="map3-story" aria-live="polite" aria-atomic="true">
+            <h4 id="map3-story-title"></h4>
+            <p id="map3-story-subtitle" class="story-subtitle"></p>
+            <div id="map3-story-text"></div>
         </div>
     </section>
+</div>
+    </section>
 
-   
-
-<!-- FOOTER: SOURCES AND ACKNOWLEDGEMENTS -->
+<!-- Footer: Research Sources and Acknowledgements -->
 <footer id="sources">
     <div class="container">
 
-        <!-- Project credits -->
-        <div class="text-center mb-5">
-            <p class="fw-bold mb-1">What the World Eats?</p>
-            <p>An educational resource by Ashley Grosh and Marcus Reidy</p>
-        </div>
-
-        <!-- Sources section -->
         <div class="sources-content text-start">
 
             <h2 class="sources-heading">
@@ -1158,11 +988,12 @@
 </div>
 </section>
 
-            <section id="technical-credits" class="mb-4">
+            <!-- Technical Credits -->
+<section id="technical-credits" class="mb-4">
                 <h3>Technical Credits</h3>
                 <p><strong>Leaflet 1.9.4:</strong> Interactive maps, markers, popups, and map layers. <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Visit Source</a></p>
                 <p><strong>Esri World Topographic Map:</strong> Basemap tiles used throughout the website. <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Visit Source</a></p>
-                <p><strong>Country boundaries:</strong> Shared world-countries GeoJSON file used to display country boundaries and connect geographic features to country-level data.</p>
+                <p><strong>World Countries GeoJSON:</strong> Country boundary data provided through Lab 3 of GES 387: Interactive Cartography, taught by Dr. Lui Ting at Northeastern Illinois University. <a href="https://neiugis.github.io/lab3/#geojson" target="_blank" rel="noopener noreferrer">Visit Source</a></p>
                 <p><strong>Bootstrap 5.3.8:</strong> Responsive website layout and navigation. <a href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">Visit Source</a></p>
                 <p><strong>Papa Parse 5.5.3:</strong> Reading CSV data for the interactive maps. <a href="https://www.papaparse.com/" target="_blank" rel="noopener noreferrer">Visit Source</a></p>
                 <p><strong>FlagCDN:</strong> Country flag images in Map 1. <a href="https://flagcdn.com/" target="_blank" rel="noopener noreferrer">Visit Source</a></p>
@@ -1173,9 +1004,10 @@
                 <h3>Acknowledgements</h3>
                 <p>This website was created by Ashley Grosh and Marcus Reidy as a collaborative final project for Interactive Cartography (GES 387) at Northeastern Illinois University.</p>
             </section>
-            <section id="ai-usage" class="mb-4">
+            <!-- AI Usage Statement -->
+<section id="ai-usage" class="mb-4">
                 <h3>AI Usage Statement</h3>
-                <p>ChatGPT was used as a supplemental tool throughout the development of this project. It helped formatting data, converting botanical regions into country codes, troubleshooting HTML and JavaScript.</p>
+                <p>ChatGPT was used as a supplemental tool throughout the development of this project. It helped with formatting data, converting botanical regions into country codes, and troubleshooting HTML and JavaScript.</p>
             </section>
 
         </div>
@@ -1183,29 +1015,81 @@
     </div>
 </footer>
 
+<!-- Footer Banner: Food Collage -->
+<div class="food-banner"><img src="food footer.png" alt="A collage of food ingredients from around the world" onerror="this.parentElement.hidden = true"></div>
 
+<!-- Project Credits -->
+<div class="project-credits">        <div class="text-center">
+            <p class="fw-bold mb-1">What the World Eats?</p>
+            <p>An educational resource by Ashley Grosh and Marcus Reidy</p>
+        </div></div>
 
-    <!-- BOOTSTRAP JAVASCRIPT: RESPONSIVE NAVIGATION -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-	
-	
-	
-	
-<!-- LEAFLET: INTERACTIVE MAP LIBRARY -->
+    <!-- Bootstrap: Enables Responsive Navigation -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Leaflet: Creates Interactive Maps, Layers, Markers and Popups -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-	<!-- MAP 1: FLAVORS AROUND THE WORLD (MARCUS) -->
+<!-- Map 1: Country Selection and Popups -->
 <script src="JS/map1.js?v=5"></script>
 
+<!-- Map 2: Choropleth Layers and Dynamic Legends -->
+<script src="JS/map2.js?v=5"></script>
 
-<!-- MAP 2: GLOBAL FOOD PATTERNS -->
-<script src="JS/map2.js?v=4"></script>
+<!-- Map 3: Botanical Layers and Historical Animations -->
+<script src="JS/map3.js?v=4"></script>
 
-	
-	<!-- MAP 3: HISTORICAL FOOD DISTRIBUTION -->
-<script src="JS/map3.js?v=3"></script>
-	
-	
-	
+<!-- Map 3: Food Story Data and Interaction -->
+<script>
+    // Map 3: Load food stories from the CSV and update the selected food.
+    (function () {
+        const controls = document.getElementById('map3-food-controls');
+        const title = document.getElementById('map3-story-title');
+        const subtitle = document.getElementById('map3-story-subtitle');
+        const body = document.getElementById('map3-story-text');
+        const stories = new Map();
+        let selected = controls.querySelector('.active')?.dataset.food || 'potato';
+
+        // Display the selected story as plain text in separate paragraphs.
+        function renderStory() {
+            const story = stories.get(selected);
+            title.textContent = story ? story.Food : '';
+            subtitle.textContent = story ? story['Website Introduction'] : '';
+            body.replaceChildren();
+            const text = story ? story['Full Story / Context'] : 'Food story is unavailable.';
+            text.split(/\r?\n\s*\r?\n/).filter(Boolean).forEach(function (paragraph) {
+                const p = document.createElement('p');
+                p.textContent = paragraph.trim();
+                body.appendChild(p);
+            });
+        }
+
+        // Food buttons update the story without changing the map controls.
+        controls.addEventListener('click', function (event) {
+            const button = event.target.closest('button[data-food]');
+            if (!button || button.disabled) return;
+            selected = button.dataset.food;
+            if (stories.size) renderStory();
+        });
+
+        // Papa Parse converts CSV rows into JavaScript objects.
+        body.textContent = 'Loading food stories...';
+        Papa.parse('Data/map3_food_stories.csv', {
+            download: true,
+            header: true,
+            skipEmptyLines: true,
+            transformHeader: function (header) { return header.replace(/^\uFEFF/, '').trim(); },
+            complete: function (results) {
+                results.data.forEach(function (row) {
+                    if (row['Food ID'] && row['Full Story / Context']) {
+                        stories.set(row['Food ID'].trim().toLowerCase(), row);
+                    }
+                });
+                renderStory();
+            },
+            error: function () { body.textContent = 'Food stories could not be loaded.'; }
+        });
+    })();
+</script>
 </body>
 </html>
