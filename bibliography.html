@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Behind the Maps | What the World Eats?</title>
+        <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+        <style>
+            /* General Colors and Typography */
+            :root {
+                --emerald:#254E46;
+                --sapphire:#24476A;
+                --gold:#B58438;
+                --parchment:#E9D9B8;
+                --cream:#FAF8F2;
+                --garnet:#762E43;
+            }
+
+            * {
+                box-sizing:border-box;
+            }
+
+            body {
+                margin:0;
+                background:var(--cream);
+                color:var(--sapphire);
+                font:16px/1.7 Verdana,sans-serif;
+            }
+
+            h1,h2 {
+                font-family:'Lilita One',sans-serif;
+                color:var(--emerald);
+                font-weight:400;
+            }
+
+            h1 {
+                font-size:clamp(2.5rem,6vw,4rem);
+                margin:0;
+                color:var(--parchment);
+            }
+
+            h2 {
+                font-size:2rem;
+                border-bottom:2px solid var(--gold);
+                padding-bottom:.3rem;
+            }
+
+            h3 {
+                color:var(--emerald);
+            }
+
+            a {
+                color:var(--garnet);
+                overflow-wrap:anywhere;
+            }
+
+            a:focus-visible {
+                outline:3px solid var(--gold);
+                outline-offset:4px;
+            }
+
+            /* Header and Navigation Styling */
+            header,footer {
+                background:var(--emerald);
+                color:var(--parchment);
+                text-align:center;
+                padding:2rem 1rem;
+            }
+
+            header p {
+                margin:.4rem 0;
+            }
+
+            header a {
+                color:var(--cream);
+            }
+
+            nav {
+                background:var(--parchment);
+                padding:1rem;
+                display:flex;
+                flex-wrap:wrap;
+                justify-content:center;
+                gap:1rem;
+            }
+
+            nav a {
+                color:var(--cream);
+                background:var(--emerald);
+                border:1px solid var(--gold);
+                border-radius:7px;
+                padding:.55rem 1rem;
+                text-decoration:none;
+                font-weight:bold;
+            }
+
+            nav a:hover {
+                background:var(--sapphire);
+            }
+
+            .apa-reference {
+                padding-left:2rem;
+                text-indent:-2rem;
+                margin:.8rem 0;
+            }
+
+            main {
+                max-width:1050px;
+                margin:auto;
+                padding:1rem 1.5rem 3rem;
+            }
+
+            section {
+                scroll-margin-top:1rem;
+                margin-bottom:2rem;
+            }
+
+            /* Methodology and Workflow Styling */
+            .tools {
+                display:grid;
+                grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+                gap:1rem;
+            }
+
+            .tools article {
+                border:1px solid var(--gold);
+                background:#F4EBD8;
+                padding:1rem;
+                border-radius:6px;
+            }
+
+            .tools h3 {
+                margin:0;
+            }
+
+            .workflow {
+                padding:0;
+                list-style:none;
+                max-width:650px;
+                margin:auto;
+            }
+
+            .workflow li {
+                background:var(--emerald);
+                color:white;
+                padding:1rem;
+                text-align:center;
+                border-radius:5px;
+                margin-bottom:1.5rem;
+                position:relative;
+            }
+
+            .workflow li:not(:last-child):after {
+                content:'↓';
+                position:absolute;
+                bottom:-1.6rem;
+                left:49%;
+                color:var(--gold);
+                font-weight:bold;
+            }
+
+            .note {
+                border-left:4px solid var(--gold);
+                padding:.7rem 1rem;
+                background:#F4EBD8;
+            }
+
+            #references li {
+                margin-bottom:.6rem;
+            }
+
+            #references h4 {
+                color:var(--garnet);
+                margin-bottom:.4rem;
+            }
+
+            footer a {
+                color:var(--parchment);
+            }
+        </style>
+    </head>
+    <body>
+
+        <!-- Header and Navigation -->
+        <header>
+            <h1>Behind the Maps</h1>
+             <p><a href="index.html">Return to What the World Eats?</a>
+            </p>
+        </header>
+        <nav aria-label="Page sections">
+            <a href="#overview">Overview</a>
+            <a href="#methods">Methodology</a>
+            <a href="#tools">Tools</a>
+            <a href="#workflow">Workflow</a>
+            <a href="#limitations">Limitations</a>
+            <a href="#references">References</a>
+        </nav>
+        <main>
+
+            <!-- Project Overview -->
+            <section id="overview">
+
+                <h2>Project Overview</h2>
+                <p>We created What the World Eats? as a collaborative final project for GES 387: Interactive Cartography at Northeastern Illinois University. Our goal was to introduce middle school students to geography through something familiar: food. The three maps explore culinary traditions, geographic patterns in food supply, and the historical movement of crops around the world.</p>
+            </section>
+
+            <!-- Research and Cartographic Methodology -->
+            <section id="methods">
+
+                <h2>Research &amp; Cartographic Methodology</h2>
+
+                <h3>Map 1: Flavors Around the World</h3>
+                <p>We organized information about popular dishes, recipes, and agricultural imports and exports into a country-level CSV file. Our research included World Population Review and 2024 FAOSTAT trade data. Recipe links allow students to explore individual dishes further.</p>
+                <p>We used categorical colors to distinguish continents rather than rank countries. Interactive country selection and popups connect the geographic features to culinary information, while flags provide an additional visual reference.</p>
+
+                <h3>Map 2: Global Food Patterns</h3>
+                <p>We collected 2023 food supply and production statistics from Our World in Data and FAOSTAT. We organized nine statistical categories into a shared CSV file and used ISO country codes to associate values with country boundaries. Units vary by category, including calories per person per day, grams per person per day, and national cheese production in tonnes.</p>
+                <p>We used a five-class quantile classification method to create our choropleth maps. This method divides countries with available data into five groups, each containing approximately the same number of countries. Then, we used sequential color schemes, with lighter shades representing lower values and darker shades representing higher values. This makes it easier to compare countries and identify geographic patterns within each food category. The legend and popups update when a different category is selected.</p>
+
+                <h3>Map 3: Foods on the Move</h3>
+                <p>We researched native and introduced plant distributions using Plants of the World Online from the Royal Botanic Gardens, Kew. Botanical regions were generalized to modern country codes so that distribution records could be displayed using the same country boundaries. Historical research was organized separately into 67 selected milestones for 14 foods, including approximate dates, locations, coordinates and descriptions.</p>
+                <p>Green and purple distinguish native and introduced distributions. Garnet markers identify the selected origin and gold markers identify later milestones. Animated lines connect origins to historical locations to illustrate geographic spread. The food story below the map provides additional context for each selection.</p>
+            </section>
+
+            <!-- Tools and Technologies -->
+            <section id="tools">
+
+                <h2>Tools &amp; Technologies</h2>
+                <div class="tools">
+                    <article>
+
+                        <h3>HTML</h3>
+                        <p>Provides the structure of the website, including map containers, navigation and educational text.</p>
+                    </article>
+                    <article>
+
+                        <h3>CSS</h3>
+                        <p>Controls the color palette, typography, spacing and responsive styling.</p>
+                    </article>
+                    <article>
+
+                        <h3>JavaScript</h3>
+                        <p>Connects data to the maps and controls selections, legends, popups and animations.</p>
+                    </article>
+                    <article>
+
+                        <h3>Leaflet 1.9.4</h3>
+                        <p>Creates interactive maps, geographic layers, markers, popups and map controls. Custom JavaScript manages the historical animations.</p>
+                    </article>
+                    <article>
+
+                        <h3>Papa Parse 5.5.3</h3>
+                        <p>Reads CSV files and converts rows into JavaScript objects that can be matched with geographic features.</p>
+                    </article>
+                    <article>
+
+                        <h3>Bootstrap 5.3.8</h3>
+                        <p>Provides responsive layout components and navigation for desktop and mobile screens.</p>
+                    </article>
+                    <article>
+
+                        <h3>Google Sheets</h3>
+                        <p>Organizes research and statistical data in spreadsheets before export as CSV files.</p>
+                    </article>
+                    <article>
+
+                        <h3>CSV</h3>
+                        <p>Stores tabular research, statistics, distribution records and historical stories.</p>
+                    </article>
+                    <article>
+
+                        <h3>GeoJSON</h3>
+                        <p>Stores geographic features and their properties. Country boundaries were obtained through Lab 3 of GES 387, taught by Dr. Lui Ting.</p>
+                    </article>
+                    <article>
+
+                        <h3>ISO Country Codes</h3>
+                        <p>Provide a common identifier for linking country-level records to geographic features.</p>
+                    </article>
+                    <article>
+
+                        <h3>Esri World Topographic Map</h3>
+                        <p>Provides the basemap and geographic context for all three maps.</p>
+                    </article>
+                    <article>
+
+                        <h3>FlagCDN</h3>
+                        <p>Supplies country flag images for Map 1 popups.</p>
+                    </article>
+                    <article>
+
+                        <h3>Google Fonts</h3>
+                        <p>Provides the Lilita One typeface used in the website headings.</p>
+                    </article>
+                    <article>
+
+                        <h3>GitHub and GitHub Pages</h3>
+                        <p>Store project files and revisions and publish the website.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Project Workflow -->
+            <section id="workflow">
+
+                <h2>Project Workflow</h2>
+                <ol class="workflow">
+                    <li>Research and data collection</li>
+                    <li>Data cleaning, organization and country codes</li>
+                    <li>CSV parsing and geographic data integration</li>
+                    <li>Leaflet maps, symbology and interactive controls</li>
+                    <li>Website testing and publication through GitHub Pages</li>
+                </ol>
+            </section>
+
+            <!-- Limitations -->
+            <section id="limitations">
+
+                <h2>Limitations &amp; Considerations</h2>
+                <p>Popular dishes do not represent every community within a country. National food statistics can conceal regional differences, and food supply does not necessarily measure what individuals actually eat. The statistical layers use different units and class breaks, so colors should be interpreted with the legend for each category.</p>
+                <p>Modern political boundaries do not always match botanical regions or historical territories. Country-level plant distributions do not imply that a species grows everywhere within a country, nor do they measure commercial production. Historical locations and dates are approximate where necessary. Animated lines are illustrative connections, not documented travel routes.</p>
+            </section>
+
+            <!-- Artificial Intelligence Usage -->
+            <section id="ai">
+
+                <h2>AI Usage</h2>
+                <p>Claude was used as a supplemental tool throughout the creation of this project. It helped with formatting data, converting botanical regions into country codes, and troubleshooting HTML and JavaScript.</p>
+            </section>
+
+            <!-- APA-style References -->
+            <section id="references">
+
+                <h2>APA-style References</h2>
+                <section class="mb-4" id="map1-sources">
+
+                    <h3>Flavors Around the World</h3>
+                    <p class="apa-reference">World Population Review. (n.d.). <i>Countries’ national dishes.</i> <a href="https://worldpopulationreview.com/country-rankings/countries-national-dishes" rel="noopener noreferrer" target="_blank">https://worldpopulationreview.com/country-rankings/countries-national-dishes</a></p>
+                    <p class="apa-reference">Food and Agriculture Organization of the United Nations. (n.d.). <i>FAOSTAT: Trade: Crops and livestock products</i> [Data set]. <a href="https://www.fao.org/faostat/en/#data/TCL" rel="noopener noreferrer" target="_blank">https://www.fao.org/faostat/en/#data/TCL</a></p>
+                    <p>Individual recipe sources are linked directly in country popups where available.</p>
+                </section>
+                <section class="mb-4" id="map2-sources">
+
+                    <h3>Global Food Patterns</h3>
+                    <p class="apa-reference">Our World in Data. (n.d.). [Food supply and production statistics, 2023]. <a href="https://ourworldindata.org" rel="noopener noreferrer" target="_blank">https://ourworldindata.org</a></p>
+                    <p class="apa-reference">Food and Agriculture Organization of the United Nations. (n.d.). <i>FAOSTAT: Food balances (2010–)</i> [Data set]. <a href="https://www.fao.org/faostat/en/#data/FBS" rel="noopener noreferrer" target="_blank">https://www.fao.org/faostat/en/#data/FBS</a></p>
+                </section>
+                <section class="mb-4" id="map3-sources">
+
+                    <h3>Foods on the Move</h3>
+                    <p class="apa-reference">Royal Botanic Gardens, Kew. (n.d.). <i>Plants of the world online</i> [Database]. <a href="https://powo.science.kew.org/" rel="noopener noreferrer" target="_blank">https://powo.science.kew.org/</a></p>
+                    <p>Historical stops represent selected milestones. Locations and routes are generalized for educational purposes and do not necessarily represent precise sites or documented direct journeys.</p>
+                    <div class="mb-4">
+
+                        <h4>Apple</h4>
+                        <ul class="mb-2" style="list-style:none; padding:0;">
+                            <li class="apa-reference">North Carolina Historic Sites. (n.d.). <i>Origins of apples.</i> <a href="https://historicsites.nc.gov/all-sites/horne-creek-farm/southern-heritage-apple-orchard/apple-history/origins-apples" rel="noopener noreferrer" target="_blank">https://historicsites.nc.gov/all-sites/horne-creek-farm/southern-heritage-apple-orchard/apple-history/origins-apples</a></li>
+                            <li class="apa-reference">North Carolina Historic Sites. (n.d.). <i>Origins of apples in America.</i> <a href="https://historicsites.nc.gov/all-sites/horne-creek-farm/southern-heritage-apple-orchard/apple-history/origins-apples-america" rel="noopener noreferrer" target="_blank">https://historicsites.nc.gov/all-sites/horne-creek-farm/southern-heritage-apple-orchard/apple-history/origins-apples-america</a></li>
+                            <li class="apa-reference">Washington Apple Commission. (n.d.). <i>History of Washington apples.</i> <a href="https://waapple.org/history/" rel="noopener noreferrer" target="_blank">https://waapple.org/history/</a></li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+
+                        <h4>Banana</h4>
+                        <ul class="mb-2" style="list-style:none; padding:0;">
+                            <li class="apa-reference">Royal Botanic Gardens, Kew. (n.d.). [Botanical distribution record for banana]. <i>Plants of the World Online.</i> <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:797527-1" rel="noopener noreferrer" target="_blank">https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:797527-1</a></li>
+                            <li class="apa-reference">Buchanan, A. (2021). <i>Bananas: Chaos out of order.</i> Plant Humanities Lab. <a href="https://lab.plant-humanities.org/banana" rel="noopener noreferrer" target="_blank">https://lab.plant-humanities.org/banana</a></li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+
+                        <h4>Cacao</h4>
+                        <ul class="mb-2" style="list-style:none; padding:0;">
+                            <li class="apa-reference">HISTORY. (n.d.). <i>History of chocolate.</i> <a href="https://www.history.com/articles/history-of-chocolate" rel="noopener noreferrer" target="_blank">https://www.history.com/articles/history-of-chocolate</a></li>
+                            <li class="apa-reference">Wakeman, G. (2026). <i>How Hershey built an American chocolate empire.</i> HISTORY. <a href="https://www.history.com/articles/milton-hershey-chocolate-bar-story" rel="noopener noreferrer" target="_blank">https://www.history.com/articles/milton-hershey-chocolate-bar-story</a></li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+
+                        <h4>Chili Pepper</h4>
+                        <ul class="mb-2" style="list-style:none; padding:0;">
+                            <li class="apa-reference">Royal Botanic Gardens, Kew. (n.d.). [Botanical distribution record for chili pepper]. <i>Plants of the World Online.</i> <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:316944-2" rel="noopener noreferrer" target="_blank">https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:316944-2</a></li>
+                            <li class="apa-reference">Biomuseo. (2020). <i>How a plant from the Americas conquered the world.</i> Smithsonian Magazine. <a href="https://www.smithsonianmag.com/blogs/smithsonian-affiliations/2020/07/13/plant-americas-conquered-world/" rel="noopener noreferrer" target="_blank">https://www.smithsonianmag.com/blogs/smithsonian-affiliations/2020/07/13/plant-americas-conquered-world/</a></li>
+                            <li class="apa-reference">Gleim, S. (2026). <i>How the chile pepper changed global cuisine.</i> HISTORY. <a href="https://www.history.com/articles/chile-pepper-columbian-exchange" rel="noopener noreferrer" target="_blank">https://www.history.com/articles/chile-pepper-columbian-exchange</a></li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+
+                        <h4>Coffee</h4>
+                        <ul class="mb-2" style="list-style:none; padding:0;">
+                            <li class="apa-reference">Avey, T. (2013, April 8). <i>Coffee.</i> PBS Food. <a href="https://www.pbs.org/food/stories/history-coffee" rel="noopener noreferrer" target="_blank">https://www.pbs.org/food/stories/history-coffee</a></li>
+                            <li class="apa-reference">Crawford, J. (1852). History of coffee. <i>Journal of the Statistical Society of London, 15</i>(1), 50–58. <a href="https://www.jstor.org/stable/2338310" rel="noopener noreferrer" target="_blank">https://www.jstor.org/stable/2338310</a></li>
+                            <li class="apa-reference">Nescafé. (n.d.). <i>The history of coffee.</i> <a href="https://www.nescafe.com/in/coffee-culture/knowledge/coffee-history" rel="noopener noreferrer" target="_blank">https://www.nescafe.com/in/coffee-culture/knowledge/coffee-history</a></li>
+                            <li class="apa-reference">Starbucks. (n.d.). <i>Our original store.</i> <a href="https://about.starbucks.com/history/our-original-store/" rel="noopener noreferrer" target="_blank">https://about.starbucks.com/history/our-original-store/</a></li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+
+                        <h4>Corn</h4>
+                        <ul class="mb-2" style="list-style:none; padding:0;">
+                            <li class="apa-reference">University of Utah. (n.d.). <i>Evolution of corn.</i> Learn.Genetics. <a href="https://learn.genetics.utah.edu/content/evolution/corn/" rel="noopener noreferrer" target="_blank">https://learn.genetics.utah.edu/content/evolution/corn/</a></li>
+                            <li class="apa-reference">Smithsonian Institution. (2018, December 13). <i>Scientists overhaul corn domestication story with multidisciplinary analysis.</i> <a href="https://www.si.edu/newsdesk/releases/scientists-overhaul-corn-domestication-story-multidisciplinary-analysis" rel="noopener noreferrer" target="_blank">https://www.si.edu/newsdesk/releases/scientists-overhaul-corn-domestication-story-multidisciplinary-analysis</a></li>
+                            <li class="apa-reference">A European perspective on maize history. (2011). <i>Comptes Rendus Biologies.</i> <a href="https://comptes-rendus.academie-sciences.fr/biologies/articles/en/10.1016/j.crvi.2010.12.015/" rel="noopener noreferrer" target="_blank">https://comptes-rendus.academie-sciences.fr/biologies/articles/en/10.1016/j.crvi.2010.12.015/</a></li>
+                            <li class="apa-reference">MIT Lemelson. (n.d.). <i>Will Kellogg.</i> <a href="https://lemelson.mit.edu/resources/will-kellogg" rel="noopener noreferrer" target="_blank">https://lemelson.mit.edu/resources/will-kellogg</a></li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+
+                        <h4>Peanut</h4>
+                        <ul class="mb-2" style="list-style:none; padding:0;">
+                            <li class="apa-reference">Royal Botanic Gardens, Kew. (n.d.). [Botanical distribution record for peanut]. <i>Plants of the World Online.</i> <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30003907-2" rel="noopener noreferrer" target="_blank">https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30003907-2</a></li>
+                            <li class="apa-reference">National Peanut Board. (2023). <i>History of peanuts &amp; peanut butter.</i> <a href="https://nationalpeanutboard.org/articles/history-peanuts-peanut-butter/" rel="noopener noreferrer" target="_blank">https://nationalpeanutboard.org/articles/history-peanuts-peanut-butter/</a></li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+
+                        <h4>Pineapple</h4>
+                        <ul class="mb-2" style="list-style:none; padding:0;">
+                            <li class="apa-reference">Royal Botanic Gardens, Kew. (n.d.). [Botanical distribution record for pineapple]. <i>Plants of the World Online.</i> <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:12322-2" rel="noopener noreferrer" target="_blank">https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:12322-2</a></li>
+                            <li class="apa-reference">Smithsonian Libraries. (n.d.). <i>The prickly meanings of the pineapple.</i> <a href="https://library.si.edu/finding-aid/prickly-meanings-pineapple" rel="noopener noreferrer" target="_blank">https://library.si.edu/finding-aid/prickly-meanings-pineapple</a></li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+
+                        <h4>Potato</h4>
+                        <ul class="mb-2" style="list-style:none; padding:0;">
+                            <li class="apa-reference">Royal Botanic Gardens, Kew. (n.d.). [Botanical distribution record for potato]. <i>Plants of the World Online.</i> <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:821337-1" rel="noopener noreferrer" target="_blank">https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:821337-1</a></li>
+                            <li class="apa-reference">Mann, C. C. (2011). How the potato changed the world. <i>Smithsonian Magazine.</i> <a href="https://www.smithsonianmag.com/history/how-the-potato-changed-the-world-108470605/" rel="noopener noreferrer" target="_blank">https://www.smithsonianmag.com/history/how-the-potato-changed-the-world-108470605/</a></li>
+                            <li class="apa-reference">Yuko, E. (2026). <i>Who invented French fries?</i> HISTORY. <a href="https://www.history.com/articles/french-fries-origin" rel="noopener noreferrer" target="_blank">https://www.history.com/articles/french-fries-origin</a></li>
+                            <li class="apa-reference"><i>How Russian peasants fought against potatoes.</i> (n.d.). Gateway to Russia. <a href="https://www.gw2ru.com/history/2980-how-russian-peasants-fought-potatoes" rel="noopener noreferrer" target="_blank">https://www.gw2ru.com/history/2980-how-russian-peasants-fought-potatoes</a></li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+
+                        <h4>Rice</h4>
+                        <ul class="mb-2" style="list-style:none; padding:0;">
+                            <li class="apa-reference">Royal Botanic Gardens, Kew. (n.d.). [Botanical distribution record for rice]. <i>Plants of the World Online.</i> <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:316812-2" rel="noopener noreferrer" target="_blank">https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:316812-2</a></li>
+                            <li class="apa-reference">Fuller, D. Q. (2011). Pathways to Asian civilizations. <i>Rice, 4</i>, 78–92. <a href="https://doi.org/10.1007/s12284-011-9078-7" rel="noopener noreferrer" target="_blank">https://doi.org/10.1007/s12284-011-9078-7</a></li>
+                            <li class="apa-reference"><i>Rice.</i> (n.d.). South Carolina Encyclopedia. <a href="https://www.scencyclopedia.org/sce/entries/rice/" rel="noopener noreferrer" target="_blank">https://www.scencyclopedia.org/sce/entries/rice/</a></li>
+                            <li class="apa-reference">International Rice Research Institute. (2020). <i>Changing the world with seeds: The breeding history of IR8.</i> Rice Today. <a href="https://www.ricetoday.irri.org/changing-the-world-with-seeds-the-breeding-history-of-ir8/" rel="noopener noreferrer" target="_blank">https://www.ricetoday.irri.org/changing-the-world-with-seeds-the-breeding-history-of-ir8/</a></li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+
+                        <h4>Tea</h4>
+                        <ul class="mb-2" style="list-style:none; padding:0;">
+                            <li class="apa-reference">Royal Botanic Gardens, Kew. (n.d.). [Botanical distribution record for tea]. <i>Plants of the World Online.</i> <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:828548-1" rel="noopener noreferrer" target="_blank">https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:828548-1</a></li>
+                            <li class="apa-reference">Wambulwa, M. C., Meegahakumbura, M. K., Kamunya, S., &amp; Wachira, F. N. (2021). From the wild to the cup. <i>Frontiers in Nutrition, 8</i>, Article 706770. <a href="https://doi.org/10.3389/fnut.2021.706770" rel="noopener noreferrer" target="_blank">https://doi.org/10.3389/fnut.2021.706770</a></li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+
+                        <h4>Tomato</h4>
+                        <ul class="mb-2" style="list-style:none; padding:0;">
+                            <li class="apa-reference">Royal Botanic Gardens, Kew. (n.d.). [Botanical distribution record for tomato]. <i>Plants of the World Online.</i> <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:316947-2" rel="noopener noreferrer" target="_blank">https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:316947-2</a></li>
+                            <li class="apa-reference">University of Vermont Extension. (n.d.). <i>History of tomatoes.</i> <a href="https://www.uvm.edu/extension/news/history-tomatoes" rel="noopener noreferrer" target="_blank">https://www.uvm.edu/extension/news/history-tomatoes</a></li>
+                            <li class="apa-reference">Weiss, J. (2026). <i>How tomatoes became part of Egypt’s culinary story.</i> University of Maryland. <a href="https://sllc.umd.edu/news/how-tomatoes-became-part-egypts-culinary-story" rel="noopener noreferrer" target="_blank">https://sllc.umd.edu/news/how-tomatoes-became-part-egypts-culinary-story</a></li>
+                            <li class="apa-reference"><i>A short history of tomatoes in Indian curries.</i> (n.d.). Jocelyn Watts. <a href="https://jocelynwatts.com/history-of-tomatoes-in-indian-curries/" rel="noopener noreferrer" target="_blank">https://jocelynwatts.com/history-of-tomatoes-in-indian-curries/</a></li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+
+                        <h4>Watermelon</h4>
+                        <ul class="mb-2" style="list-style:none; padding:0;">
+                            <li class="apa-reference">Royal Botanic Gardens, Kew. (n.d.). [Botanical distribution record for watermelon]. <i>Plants of the World Online.</i> <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:291938-1" rel="noopener noreferrer" target="_blank">https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:291938-1</a></li>
+                            <li class="apa-reference">Strauss, M. (2015). The 5,000-year secret history of the watermelon. <i>National Geographic.</i> <a href="https://www.nationalgeographic.com/history/article/150821-watermelon-fruit-history-agriculture" rel="noopener noreferrer" target="_blank">https://www.nationalgeographic.com/history/article/150821-watermelon-fruit-history-agriculture</a></li>
+                            <li class="apa-reference">Ministry of Agriculture, Forestry and Fisheries. (n.d.). <i>Product summary No. 82.</i> <a href="https://www.maff.go.jp/e/policies/intel/gi_act/register/s82.html" rel="noopener noreferrer" target="_blank">https://www.maff.go.jp/e/policies/intel/gi_act/register/s82.html</a></li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+
+                        <h4>Wheat</h4>
+                        <ul class="mb-2" style="list-style:none; padding:0;">
+                            <li class="apa-reference">Royal Botanic Gardens, Kew. (n.d.). [Botanical distribution record for wheat]. <i>Plants of the World Online.</i> <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:332110-2" rel="noopener noreferrer" target="_blank">https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:332110-2</a></li>
+                            <li class="apa-reference">Shewry, P. R. (2009). Wheat. <i>Journal of Experimental Botany, 60</i>, 1537–1553. <a href="https://academic.oup.com/jxb/article/60/6/1537/517393" rel="noopener noreferrer" target="_blank">https://academic.oup.com/jxb/article/60/6/1537/517393</a></li>
+                            <li class="apa-reference">Adaptation and the geographic spread of crop species. (2024). <i>Annual Review of Plant Biology.</i> <a href="https://doi.org/10.1146/annurev-arplant-060223-030954" rel="noopener noreferrer" target="_blank">https://doi.org/10.1146/annurev-arplant-060223-030954</a></li>
+                            <li class="apa-reference">CIMMYT. (n.d.). <i>Our history.</i> <a href="https://www.cimmyt.org/about/our-history/" rel="noopener noreferrer" target="_blank">https://www.cimmyt.org/about/our-history/</a></li>
+                        </ul>
+                    </div>
+                </section>
+                <section class="mb-4" id="technical-credits">
+
+                    <h3>Technical Credits</h3>
+                    <p><strong>Leaflet 1.9.4:</strong> Interactive maps, markers, popups, and map layers. <a href="https://leafletjs.com/" rel="noopener noreferrer" target="_blank">Visit Source</a>
+                    </p>
+                    <p><strong>Esri World Topographic Map:</strong> Basemap tiles used throughout the website. <a href="https://www.esri.com/" rel="noopener noreferrer" target="_blank">Visit Source</a>
+                    </p>
+                    <p><strong>World Countries GeoJSON:</strong> Country boundary data provided through Lab 3 of GES 387: Interactive Cartography, taught by Dr. Lui Ting at Northeastern Illinois University. <a href="https://neiugis.github.io/lab3/#geojson" rel="noopener noreferrer" target="_blank">Visit Source</a>
+                    </p>
+                    <p><strong>Bootstrap 5.3.8:</strong> Responsive website layout and navigation. <a href="https://getbootstrap.com/" rel="noopener noreferrer" target="_blank">Visit Source</a>
+                    </p>
+                    <p><strong>Papa Parse 5.5.3:</strong> Reading CSV data for the interactive maps. <a href="https://www.papaparse.com/" rel="noopener noreferrer" target="_blank">Visit Source</a>
+                    </p>
+                    <p><strong>FlagCDN:</strong> Country flag images in Map 1. <a href="https://flagcdn.com/" rel="noopener noreferrer" target="_blank">Visit Source</a>
+                    </p>
+                    <p><strong>Google Fonts:</strong> Lilita One heading typeface. <a href="https://fonts.google.com/specimen/Lilita+One" rel="noopener noreferrer" target="_blank">Visit Source</a>
+                    </p>
+                    <p><strong>Google Sheets:</strong> Spreadsheet tool used to organize, edit and prepare research data for export as CSV files. <a href="https://sheets.google.com/" rel="noopener noreferrer" target="_blank">Visit Source</a>
+                    </p>
+                    <p><strong>GitHub Pages:</strong> Website hosting and project file management. <a href="https://pages.github.com/" rel="noopener noreferrer" target="_blank">Visit Source</a>
+                    </p>
+                </section>
+            </section>
+        </main>
+        <footer>
+            <p><strong>What the World Eats?</strong><br>An educational resource by Ashley Grosh and Marcus Reidy<br>Northeastern Illinois University | GES 387 | Fall 2026</p><a href="index.html">Return to the interactive maps</a>
+        </footer>
+    </body>
+</html>
