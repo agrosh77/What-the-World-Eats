@@ -1,20 +1,12 @@
+// Map 2: Global Food Patterns
 
-/* ==========================================
-   MAP 2: GLOBAL FOOD PATTERNS
-   Interactive choropleth
-   ========================================== */
-
-// Create the Leaflet map
 const map2Mobile = window.innerWidth < 768;
 
 const foodMap = L.map('map2-map', {
     worldCopyJump: true
 }).setView([15, 0], map2Mobile ? 1 : 2);
 
-
-/* ==========================================
-   MAP 2: ESRI BASEMAP
-   ========================================== */
+// Esri Basemap
 
 L.tileLayer(
     'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
@@ -24,28 +16,22 @@ L.tileLayer(
     }
 ).addTo(foodMap);
 
-
-/* ==========================================
-   MAP 2: FOOD CATEGORY SETTINGS
-   ========================================== */
-
-// Colors run from lowest to highest values.
-// Each category uses five sequential colors.
+// Food Category Settings
 
 const foodSettings = {
 
     'All meat': {
         title: 'Meat (all)',
-        colors: ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'],  
-description:
-    'How much of the world’s available food energy comes from meat? ' +
-    'As you explore the map, notice which countries have higher or ' +
-    'lower values. Do certain regions share similar patterns? ' +
-    'Meat availability can be influenced by livestock farming, ' +
-    'economic conditions, cultural traditions, and international ' +
-    'trade. But remember, these numbers represent calories ' +
-    'available per person, not necessarily what individuals ' +
-    'actually eat. What might explain the differences you discover?'
+        colors: ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'],
+        description:
+            'How much of the world’s available food energy comes from meat? ' +
+            'As you explore the map, notice which countries have higher or ' +
+            'lower values. Do certain regions share similar patterns? ' +
+            'Meat availability can be influenced by livestock farming, ' +
+            'economic conditions, cultural traditions, and international ' +
+            'trade. But remember, these numbers represent calories ' +
+            'available per person, not necessarily what individuals ' +
+            'actually eat. What might explain the differences you discover?'
 
     },
 
@@ -53,100 +39,100 @@ description:
         title: 'Fruit',
         colors: ['#fff7bc', '#fec44f', '#fe9929', '#ec7014', '#cc4c02'],
         description:
-    'From tropical mangoes to apples grown in cooler climates, ' +
-    'fruit is an important part of diets around the world. ' +
-    'But where are calories from fruit most widely available? ' +
-    'Explore the map and look for regional patterns. ' +
-    'Are countries with warmer climates always higher, or do ' +
-    'you notice some surprises? Think about how growing ' +
-    'conditions, transportation, preservation, and international ' +
-    'trade make it possible for people to enjoy fruits grown ' +
-    'thousands of miles away.'
+            'From tropical mangoes to apples grown in cooler climates, ' +
+            'fruit is an important part of diets around the world. ' +
+            'But where are calories from fruit most widely available? ' +
+            'Explore the map and look for regional patterns. ' +
+            'Are countries with warmer climates always higher, or do ' +
+            'you notice some surprises? Think about how growing ' +
+            'conditions, transportation, preservation, and international ' +
+            'trade make it possible for people to enjoy fruits grown ' +
+            'thousands of miles away.'
     },
 
     'Nuts': {
         title: 'Nuts',
         colors: ['#f1eef6', '#bdc9e1', '#74a9cf', '#2b8cbe', '#045a8d'],
-        
-description:
-    'Almonds, peanuts, walnuts, and other nuts appear in cuisines ' +
-    'across the world, from everyday snacks to traditional dishes. ' +
-    'Explore where calories from nuts are most widely available. ' +
-    'Do you notice clusters of countries with similar values? ' +
-    'Some nuts are closely associated with particular growing ' +
-    'regions, but international trade carries them far beyond ' +
-    'their places of origin. How might local agriculture, ' +
-    'culinary traditions, and access to imported foods influence ' +
-    'the patterns you see?'
+
+        description:
+            'Almonds, peanuts, walnuts, and other nuts appear in cuisines ' +
+            'across the world, from everyday snacks to traditional dishes. ' +
+            'Explore where calories from nuts are most widely available. ' +
+            'Do you notice clusters of countries with similar values? ' +
+            'Some nuts are closely associated with particular growing ' +
+            'regions, but international trade carries them far beyond ' +
+            'their places of origin. How might local agriculture, ' +
+            'culinary traditions, and access to imported foods influence ' +
+            'the patterns you see?'
 
     },
 
     'Rice': {
         title: 'Rice',
         colors: ['#ffffcc', '#c2e699', '#78c679', '#31a354', '#006837'],
-        
-description:
-    'Rice is one of the world’s most important staple foods, ' +
-    'but its role in everyday diets varies enormously. ' +
-    'Where is the greatest amount of rice available per person? ' +
-    'Explore Asia, Africa, and the Americas, and look for ' +
-    'similarities and differences. Rice cultivation depends on ' +
-    'particular environmental conditions, but centuries of ' +
-    'migration, trade, and cultural exchange have also shaped ' +
-    'where people grow and eat it. Can you identify regions ' +
-    'where rice plays a particularly important role?'
+
+        description:
+            'Rice is one of the world’s most important staple foods, ' +
+            'but its role in everyday diets varies enormously. ' +
+            'Where is the greatest amount of rice available per person? ' +
+            'Explore Asia, Africa, and the Americas, and look for ' +
+            'similarities and differences. Rice cultivation depends on ' +
+            'particular environmental conditions, but centuries of ' +
+            'migration, trade, and cultural exchange have also shaped ' +
+            'where people grow and eat it. Can you identify regions ' +
+            'where rice plays a particularly important role?'
 
     },
 
     'Wheat': {
         title: 'Wheat',
         colors: ['#ffffd4', '#fed98e', '#fe9929', '#d95f0e', '#993404'],
-        
-description:
-    'Bread, pasta, noodles, and countless other foods begin with ' +
-    'wheat. But how important is wheat to food supplies around ' +
-    'the world? Explore the map and compare regions where wheat ' +
-    'provides a large share of available calories with those ' +
-    'where other staples may be more important. Wheat has ' +
-    'traveled alongside human migration, expanding agriculture, ' +
-    'and global trade for thousands of years. What connections ' +
-    'can you find between geography, history, and the patterns ' +
-    'on the map?'
+
+        description:
+            'Bread, pasta, noodles, and countless other foods begin with ' +
+            'wheat. But how important is wheat to food supplies around ' +
+            'the world? Explore the map and compare regions where wheat ' +
+            'provides a large share of available calories with those ' +
+            'where other staples may be more important. Wheat has ' +
+            'traveled alongside human migration, expanding agriculture, ' +
+            'and global trade for thousands of years. What connections ' +
+            'can you find between geography, history, and the patterns ' +
+            'on the map?'
 
     },
 
     'Corn': {
         title: 'Corn / Maize',
         colors: ['#ffffb2', '#fecc5c', '#fd8d3c', '#f03b20', '#bd0026'],
-        
-description:
-    'Did you know that maize was first domesticated in the ' +
-    'Americas thousands of years ago? Today, it is grown and ' +
-    'eaten around the world. Explore where maize contributes ' +
-    'the most calories to national food supplies. You might ' +
-    'recognize its importance in foods like tortillas, tamales, ' +
-    'and ugali, but its role varies widely between regions. ' +
-    'How did a crop with roots in the Americas become so ' +
-    'important elsewhere? What does this map reveal about ' +
-    'the movement of food through history?'
+
+        description:
+            'Did you know that maize was first domesticated in the ' +
+            'Americas thousands of years ago? Today, it is grown and ' +
+            'eaten around the world. Explore where maize contributes ' +
+            'the most calories to national food supplies. You might ' +
+            'recognize its importance in foods like tortillas, tamales, ' +
+            'and ugali, but its role varies widely between regions. ' +
+            'How did a crop with roots in the Americas become so ' +
+            'important elsewhere? What does this map reveal about ' +
+            'the movement of food through history?'
 
     },
 
     'Cheese': {
         title: 'Cheese',
         colors: ['#fff7ec', '#fee8c8', '#fdd49e', '#fdbb84', '#e34a33'],
-        
-description:
-    'From mozzarella and cheddar to feta and countless regional ' +
-    'varieties, cheese reflects a long history of dairy farming ' +
-    'and food traditions. But which countries produce the most? ' +
-    'Explore the map and compare national production totals. ' +
-    'Unlike the other food availability maps, this statistic ' +
-    'measures total cheese production in tonnes, not the amount ' +
-    'available per person. That means population size, the scale ' +
-    'of the dairy industry, and international exports can all ' +
-    'influence the results. Does a country producing more cheese ' +
-    'necessarily mean its people eat more?'
+
+        description:
+            'From mozzarella and cheddar to feta and countless regional ' +
+            'varieties, cheese reflects a long history of dairy farming ' +
+            'and food traditions. But which countries produce the most? ' +
+            'Explore the map and compare national production totals. ' +
+            'Unlike the other food availability maps, this statistic ' +
+            'measures total cheese production in tonnes, not the amount ' +
+            'available per person. That means population size, the scale ' +
+            'of the dairy industry, and international exports can all ' +
+            'influence the results. Does a country producing more cheese ' +
+            'necessarily mean its people eat more?'
 
     },
 
@@ -164,27 +150,24 @@ description:
     'Total daily calorie supply': {
         title: 'Total Daily Calorie Supply',
         colors: ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'],
-       
-description:
-    'How much food energy is available to people around the ' +
-    'world? This map compares the average daily calorie supply ' +
-    'per person across countries. Look for regional patterns, ' +
-    'but also pay attention to neighboring countries with ' +
-    'surprisingly different values. Agriculture, international ' +
-    'trade, economic conditions, and food systems all influence ' +
-    'the availability of food. Remember that national averages ' +
-    'cannot tell us whether everyone has enough to eat. ' +
-    'What important questions about food access and inequality ' +
-    'remain unanswered by this map?'
+
+        description:
+            'How much food energy is available to people around the ' +
+            'world? This map compares the average daily calorie supply ' +
+            'per person across countries. Look for regional patterns, ' +
+            'but also pay attention to neighboring countries with ' +
+            'surprisingly different values. Agriculture, international ' +
+            'trade, economic conditions, and food systems all influence ' +
+            'the availability of food. Remember that national averages ' +
+            'cannot tell us whether everyone has enough to eat. ' +
+            'What important questions about food access and inequality ' +
+            'remain unanswered by this map?'
 
     }
 
 };
 
-
-/* ==========================================
-   MAP 2: DATA AND CURRENT SELECTION
-   ========================================== */
+// Data And Current Selection
 
 const foodData = {};
 const foodBreaks = {};
@@ -194,13 +177,7 @@ let selectedFood = 'All meat';
 
 const noDataColor = '#D9D9D9';
 
-
-/* ==========================================
-   MAP 2: CSV COLUMN CLEANUP
-   ========================================== */
-
-// Remove extra spaces from CSV column names.
-// This also fixes the "Unit " column heading.
+// Csv Column Cleanup
 
 function cleanCSVRow(row) {
 
@@ -213,12 +190,7 @@ function cleanCSVRow(row) {
     return cleaned;
 }
 
-
-/* ==========================================
-   MAP 2: QUANTILE CLASS BREAKS
-   ========================================== */
-
-// Calculate a percentile from sorted numeric values.
+// Quantile Class Breaks
 
 function percentile(sortedValues, fraction) {
 
@@ -234,9 +206,6 @@ function percentile(sortedValues, fraction) {
         (sortedValues[upper] - sortedValues[lower]) *
         (position - lower);
 }
-
-
-// Calculate four thresholds for five color classes.
 
 function calculateBreaks(category) {
 
@@ -257,10 +226,7 @@ function calculateBreaks(category) {
     ];
 }
 
-
-/* ==========================================
-   MAP 2: COLOR CLASSIFICATION
-   ========================================== */
+// Color Classification
 
 function getFoodColor(value) {
 
@@ -283,10 +249,7 @@ function getFoodColor(value) {
     return settings.colors[4];
 }
 
-
-/* ==========================================
-   MAP 2: NUMBER AND UNIT FORMATTING
-   ========================================== */
+// Number And Unit Formatting
 
 function formatFoodNumber(value) {
 
@@ -294,7 +257,6 @@ function formatFoodNumber(value) {
         maximumFractionDigits: 2
     });
 }
-
 
 function getFoodUnit(category) {
 
@@ -309,10 +271,7 @@ function getFoodUnit(category) {
     return 'kcal per person per day';
 }
 
-
-/* ==========================================
-   MAP 2: DYNAMIC LEGEND
-   ========================================== */
+// Dynamic Legend
 
 function updateFoodLegend() {
 
@@ -328,23 +287,16 @@ function updateFoodLegend() {
         return;
     }
 
-    // Build the five class labels.
-
-
-
     const labels = [
-            'Up to ' + formatFoodNumber(breaks[0]),
-            'Above ' + formatFoodNumber(breaks[0]) +
-                ' to ' + formatFoodNumber(breaks[1]),
-            'Above ' + formatFoodNumber(breaks[1]) +
-                ' to ' + formatFoodNumber(breaks[2]),
-            'Above ' + formatFoodNumber(breaks[2]) +
-                ' to ' + formatFoodNumber(breaks[3]),
-            'Above ' + formatFoodNumber(breaks[3])
-        ];
-
-
-    // Clear the old legend.
+        'Up to ' + formatFoodNumber(breaks[0]),
+        'Above ' + formatFoodNumber(breaks[0]) +
+        ' to ' + formatFoodNumber(breaks[1]),
+        'Above ' + formatFoodNumber(breaks[1]) +
+        ' to ' + formatFoodNumber(breaks[2]),
+        'Above ' + formatFoodNumber(breaks[2]) +
+        ' to ' + formatFoodNumber(breaks[3]),
+        'Above ' + formatFoodNumber(breaks[3])
+    ];
 
     legend.replaceChildren();
 
@@ -357,8 +309,6 @@ function updateFoodLegend() {
     unit.className = 'map2-legend-unit';
     unit.textContent = getFoodUnit(selectedFood);
     legend.appendChild(unit);
-
-    // Create the five color rows.
 
     settings.colors.forEach(function(color, index) {
 
@@ -378,8 +328,6 @@ function updateFoodLegend() {
         legend.appendChild(row);
 
     });
-
-    // Add a separate gray swatch for missing data.
 
     const missingRow = document.createElement('div');
     missingRow.className = 'map2-legend-row';
@@ -401,13 +349,9 @@ function updateFoodLegend() {
     note.textContent = 'All statistics shown are based on 2023 data.';
     legend.appendChild(note);
 
-
 }
 
-
-/* ==========================================
-   MAP 2: EDUCATIONAL DESCRIPTION
-   ========================================== */
+// Educational Description
 
 function updateFoodDescription() {
 
@@ -423,10 +367,7 @@ function updateFoodDescription() {
         : 'Explore global food patterns using 2023 data.';
 }
 
-
-/* ==========================================
-   MAP 2: UPDATE COUNTRY COLORS AND POPUPS
-   ========================================== */
+// Update Country Colors And Popups
 
 function updateFoodMap() {
 
@@ -454,7 +395,6 @@ function updateFoodMap() {
         const countryName =
             feature.properties.name || iso;
 
-        // Build the popup with textContent to keep data safe.
         const popup = document.createElement('div');
         popup.className = 'map2-country-popup';
 
@@ -484,8 +424,10 @@ function updateFoodMap() {
         } else {
             addText('div', 'map2-popup-unit', 'No data available');
         }
-        layer.bindPopup(popup, { maxWidth: 300, minWidth: 180,
-            autoPan: true, autoPanPadding: [25, 25] });
+        layer.bindPopup(popup, {
+            maxWidth: 300, minWidth: 180,
+            autoPan: true, autoPanPadding: [25, 25]
+        });
 
     });
 
@@ -493,12 +435,9 @@ function updateFoodMap() {
     updateFoodDescription();
 }
 
+// Load Csv And Country Boundaries
 
-/* ==========================================
-   MAP 2: LOAD CSV AND COUNTRY BOUNDARIES
-   ========================================== */
-
-Promise.all([
+const map2Ready = Promise.all([
 
     fetch('Data/food-map2.csv').then(response => {
         if (!response.ok) {
@@ -516,91 +455,77 @@ Promise.all([
 
 ])
 
-.then(([csvText, countryGeoJSON]) => {
+    .then(([csvText, countryGeoJSON]) => {
 
-    const parsed = Papa.parse(csvText, {
-        header: true,
-        skipEmptyLines: true
-    });
+        const parsed = Papa.parse(csvText, {
+            header: true,
+            skipEmptyLines: true
+        });
 
-    // Organize CSV records by category and country code.
+        parsed.data.forEach(function(originalRow) {
 
-    parsed.data.forEach(function(originalRow) {
+            const row = cleanCSVRow(originalRow);
 
-        const row = cleanCSVRow(originalRow);
+            const category =
+                String(row['Food / Statistic'] || '').trim();
 
-        const category =
-            String(row['Food / Statistic'] || '').trim();
+            const year =
+                String(row['Year'] || '').trim();
 
-        const year =
-            String(row['Year'] || '').trim();
+            const iso =
+                String(row['ISO Code'] || '').trim().toUpperCase();
 
-        const iso =
-            String(row['ISO Code'] || '').trim().toUpperCase();
+            const rawValue =
+                String(row['Value'] ?? '').trim();
 
-        const rawValue =
-            String(row['Value'] ?? '').trim();
+            const value = Number(rawValue);
 
-        const value = Number(rawValue);
+            if (
+                foodSettings[category] &&
+                year === '2023' &&
+                iso &&
+                rawValue !== '' &&
+                Number.isFinite(value)
+            ) {
 
-        if (
-            foodSettings[category] &&
-            year === '2023' &&
-            iso &&
-            rawValue !== '' &&
-            Number.isFinite(value)
-        ) {
+                if (!foodData[category]) {
+                    foodData[category] = {};
+                }
 
-            if (!foodData[category]) {
-                foodData[category] = {};
+                foodData[category][iso] = {
+                    value: value,
+                    unit: String(row['Unit'] || '').trim()
+                };
+
             }
 
-            foodData[category][iso] = {
-                value: value,
-                unit: String(row['Unit'] || '').trim()
-            };
+        });
 
+        Object.keys(foodSettings).forEach(function(category) {
+            foodBreaks[category] = calculateBreaks(category);
+        });
+
+        countryLayer = L.geoJSON(countryGeoJSON).addTo(foodMap);
+
+        const checkedRadio = document.querySelector(
+            'input[name="foodCategory"]:checked'
+        );
+
+        if (checkedRadio) {
+            selectedFood = checkedRadio.value;
         }
 
+        updateFoodMap();
+
+        return `🍽️ Map 2 loaded up beautifully! ${Object.keys(foodData).length} categories loaded!`;
+
+    })
+
+    .catch(function(error) {
+        console.error('Map 2 loading error:', error);
     });
 
-    // Calculate class breaks for all categories.
-
-    Object.keys(foodSettings).forEach(function(category) {
-        foodBreaks[category] = calculateBreaks(category);
-    });
-
-    // Create country polygons once.
-    // Reuse them whenever the selected statistic changes.
-
-    countryLayer = L.geoJSON(countryGeoJSON).addTo(foodMap);
-
-    // Display whichever radio button is selected.
-
-    const checkedRadio = document.querySelector(
-        'input[name="foodCategory"]:checked'
-    );
-
-    if (checkedRadio) {
-        selectedFood = checkedRadio.value;
-    }
-
-    updateFoodMap();
-
-    
-    console.log('Available categories:', Object.keys(foodData));
-    console.log('Calculated class breaks:', foodBreaks);
-
-})
-
-.catch(function(error) {
-    console.error('Map 2 loading error:', error);
-});
-
-
-/* ==========================================
-   MAP 2: RADIO BUTTON INTERACTIONS
-   ========================================== */
+// Radio Button Interactions
 
 document.querySelectorAll(
     'input[name="foodCategory"]'
@@ -616,6 +541,3 @@ document.querySelectorAll(
     });
 
 });
-
-console.log('🍽️ Map 2 loaded up beautifully!');
-
