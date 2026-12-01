@@ -1,8 +1,10 @@
 
+const map3Mobile = window.innerWidth < 768;
+
 const map3 = L.map('map3-map', {
     worldCopyJump: true,
     scrollWheelZoom: false
-}).setView([15, 0], 2);
+}).setView([15, 0], map3Mobile ? 1 : 2);
 
 L.tileLayer(
     'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
